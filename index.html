@@ -49,8 +49,8 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/planner-tracker/assets/index-CoIUZLi3.js"></script>
-    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-wiD3dwqQ.css">
+    <script type="module" crossorigin src="/planner-tracker/assets/index-B6W2Ercc.js"></script>
+    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-ueNxKhJE.css">
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -346,6 +346,7 @@
       <div id="list-view" role="tabpanel" aria-labelledby="list-tab">
         <section class="card today-card" aria-labelledby="today-heading">
           <h2 id="today-heading">☀️ Today <span id="today-date" class="week-dates"></span></h2>
+          <p id="streak" class="streak" hidden></p>
           <ul id="today-items" class="today-items"></ul>
           <p id="today-empty" class="today-empty">Nothing scheduled today. Enjoy! 🌿</p>
           <div class="reminders-setting">
@@ -385,6 +386,18 @@
 
         <form id="add-form" class="card add-form" novalidate>
           <h2>Add an assignment</h2>
+          <label class="field quick-add-field">
+            <span>⚡ Quick add</span>
+            <input
+              id="quick-input"
+              type="text"
+              placeholder="e.g. MP 9 CS 124 Friday"
+              maxlength="160"
+              autocomplete="off"
+              aria-describedby="quick-preview"
+            />
+          </label>
+          <p id="quick-preview" class="quick-preview" aria-live="polite"></p>
           <div class="fields">
             <label class="field field-title">
               <span>Assignment</span>
@@ -525,6 +538,8 @@
               <h3 class="stats-subheading">By class this week</h3>
               <ul id="stats-classes" class="stats-classes"></ul>
             </div>
+            <h3 class="stats-subheading">🏅 Badges <span id="badges-count"></span></h3>
+            <ul id="badges" class="badges"></ul>
           </section>
         </details>
 
