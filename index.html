@@ -13,8 +13,11 @@
           choice = localStorage.getItem("planner-tracker.theme") || "";
         } catch (error) {}
         var root = document.documentElement;
-        // Dark unless Custom is chosen (an old Light, Sage, or System choice also lands on Dark).
-        root.dataset.theme = "dark";
+        // Light, Dark, or Auto (matching the device); anything else, like an old Sage choice, is Dark.
+        // Same rules as src/theme.ts.
+        var deviceDark = matchMedia("(prefers-color-scheme: dark)").matches;
+        root.dataset.theme =
+          choice === "light" ? "light" : choice === "auto" ? (deviceDark ? "dark" : "light") : "dark";
         if (choice !== "custom") return;
 
         // Custom colors: same rules as src/customColors.ts (luminance, dark background, button text).
@@ -49,8 +52,8 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/planner-tracker/assets/index-B6W2Ercc.js"></script>
-    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-ueNxKhJE.css">
+    <script type="module" crossorigin src="/planner-tracker/assets/index-DkEXBZLQ.js"></script>
+    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-DKNZ3rbq.css">
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -202,9 +205,17 @@
         <h3 class="background-subheading">Colors</h3>
         <fieldset class="theme-picker">
           <legend class="visually-hidden">Color theme</legend>
+          <label class="theme-option" title="Light">
+            <input type="radio" name="theme" value="light" />
+            <span><span aria-hidden="true">☀️</span> Light</span>
+          </label>
           <label class="theme-option" title="Dark">
             <input type="radio" name="theme" value="dark" />
             <span><span aria-hidden="true">🌙</span> Dark</span>
+          </label>
+          <label class="theme-option" title="Light or Dark to match your phone or computer">
+            <input type="radio" name="theme" value="auto" />
+            <span><span aria-hidden="true">🌓</span> Auto</span>
           </label>
           <label class="theme-option" title="Pick your own colors">
             <input type="radio" name="theme" value="custom" />
@@ -276,6 +287,10 @@
         <p id="theme-message" class="form-message" role="status" aria-live="polite"></p>
       </section>
       <p id="toast" class="toast" role="status" aria-live="polite" hidden></p>
+      <div id="undo-bar" class="undo-bar" role="status" aria-live="polite" hidden>
+        <span id="undo-text"></span>
+        <button id="undo-button" type="button" class="undo-button">Undo</button>
+      </div>
 
       <section id="music-panel" class="card background-panel" aria-labelledby="music-heading" hidden>
         <div class="background-panel-top">
@@ -344,6 +359,22 @@
       </nav>
 
       <div id="list-view" role="tabpanel" aria-labelledby="list-tab">
+        <section id="recap-card" class="card recap-card" aria-labelledby="recap-heading" hidden>
+          <div class="recap-header">
+            <h2 id="recap-heading">📋 Your week <span id="recap-label" class="week-dates"></span></h2>
+            <button
+              id="recap-dismiss"
+              type="button"
+              class="recap-dismiss"
+              title="Hide until next week"
+              aria-label="Hide your week until next week"
+            >
+              ×
+            </button>
+          </div>
+          <ul id="recap-items" class="recap-items"></ul>
+        </section>
+
         <section class="card today-card" aria-labelledby="today-heading">
           <h2 id="today-heading">☀️ Today <span id="today-date" class="week-dates"></span></h2>
           <p id="streak" class="streak" hidden></p>
