@@ -52,8 +52,8 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/planner-tracker/assets/index-DkEXBZLQ.js"></script>
-    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-DKNZ3rbq.css">
+    <script type="module" crossorigin src="/planner-tracker/assets/index-CfUiLsRx.js"></script>
+    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-aJMpXiU8.css">
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -378,6 +378,7 @@
         <section class="card today-card" aria-labelledby="today-heading">
           <h2 id="today-heading">☀️ Today <span id="today-date" class="week-dates"></span></h2>
           <p id="streak" class="streak" hidden></p>
+          <p id="busy-warning" class="busy-warning" hidden></p>
           <ul id="today-items" class="today-items"></ul>
           <p id="today-empty" class="today-empty">Nothing scheduled today. Enjoy! 🌿</p>
           <div class="reminders-setting">
@@ -453,6 +454,21 @@
             <label class="field">
               <span>Due date</span>
               <input id="due-input" type="date" />
+            </label>
+            <label class="field">
+              <span>Time needed (optional)</span>
+              <input id="estimate-input" type="text" placeholder="e.g. 2h or 30m" maxlength="20" />
+            </label>
+            <label class="field">
+              <span>Repeats</span>
+              <select id="repeat-select">
+                <option value="none">Doesn't repeat</option>
+                <option value="weekly">Every week</option>
+              </select>
+            </label>
+            <label id="repeat-until-field" class="field" hidden>
+              <span>Until</span>
+              <input id="repeat-until-input" type="date" />
             </label>
           </div>
           <div class="form-footer">
@@ -616,6 +632,7 @@
           <div class="calendar-legend" aria-hidden="true">
             <span><span class="legend-dot event-personal"></span>Personal</span>
             <span><span class="legend-dot event-school"></span>School</span>
+            <span><span class="legend-dot event-class"></span>Class</span>
             <span><span class="legend-dot event-quiz"></span>Quiz</span>
             <span><span class="legend-dot event-midterm"></span>Midterm</span>
             <span><span class="legend-dot event-final"></span>Final</span>
@@ -643,6 +660,10 @@
               <label class="field">
                 <span>Time (optional)</span>
                 <input id="event-time-input" type="time" />
+              </label>
+              <label class="field">
+                <span>Ends (optional)</span>
+                <input id="event-end-input" type="time" />
               </label>
               <label class="field">
                 <span>Repeats</span>
@@ -677,6 +698,10 @@
                   <span class="pill event-school">School</span>
                 </label>
                 <label class="type-option">
+                  <input type="radio" name="event-type" value="class" />
+                  <span class="pill event-class">🏫 Class</span>
+                </label>
+                <label class="type-option">
                   <input type="radio" name="event-type" value="quiz" />
                   <span class="pill event-quiz">📝 Quiz</span>
                 </label>
@@ -692,7 +717,10 @@
                   <input type="radio" name="event-type" value="exam" />
                   <span class="pill event-exam">📖 Exam</span>
                 </label>
-                <p class="type-hint">Quizzes and exams get a countdown on the List tab.</p>
+                <p class="type-hint">
+                  Classes repeat every week; set "Until" to your last day of classes. Quizzes and exams get a
+                  countdown on the List tab.
+                </p>
               </fieldset>
             </div>
             <div class="form-footer">
