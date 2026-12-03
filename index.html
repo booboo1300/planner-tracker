@@ -52,8 +52,8 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/planner-tracker/assets/index-CfUiLsRx.js"></script>
-    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-aJMpXiU8.css">
+    <script type="module" crossorigin src="/planner-tracker/assets/index-B70OvhZb.js"></script>
+    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-BUfIimOR.css">
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -137,6 +137,18 @@
           <ul id="search-results" class="search-results" aria-label="Matching assignments"></ul>
           <div id="class-filters" class="class-filters" role="group" aria-label="Show one class"></div>
           <p id="filter-summary" class="filter-summary" aria-live="polite"></p>
+        </div>
+      </dialog>
+      <dialog id="shortcuts-panel" class="search-dialog" aria-labelledby="shortcuts-heading">
+        <div class="card search-dialog-box">
+          <div class="background-panel-top">
+            <h2 id="shortcuts-heading">⌨️ Keyboard shortcuts</h2>
+            <button id="shortcuts-close" type="button" class="remove-button" aria-label="Close shortcuts">
+              ×
+            </button>
+          </div>
+          <dl id="shortcuts-list" class="shortcuts-list"></dl>
+          <p class="shortcuts-note">They don't do anything while you're typing in a box.</p>
         </div>
       </dialog>
       <aside id="music-dock" class="music-dock card" aria-label="Now playing" hidden>
@@ -275,6 +287,20 @@
         </div>
         <p id="background-message" class="form-message" role="status" aria-live="polite"></p>
 
+        <h3 id="backup-heading" class="background-subheading">💾 Backup</h3>
+        <div class="backup-row">
+          <p class="backup-text">
+            Your data is saved only in this browser. Export a backup file now and then, and import it to
+            restore your data or move it to another device.
+          </p>
+          <div class="backup-actions">
+            <button id="export-button" type="button" class="secondary-button">Export</button>
+            <button id="import-button" type="button" class="secondary-button">Import</button>
+            <input id="import-input" type="file" accept=".json,application/json" hidden />
+          </div>
+        </div>
+        <p id="backup-message" class="form-message" role="status" aria-live="polite"></p>
+
         <h3 class="background-subheading">🎨 Theme files</h3>
         <p class="custom-colors-intro">
           Save your 🎨 Custom colors to share, or load a theme someone sent you.
@@ -379,6 +405,7 @@
           <h2 id="today-heading">☀️ Today <span id="today-date" class="week-dates"></span></h2>
           <p id="streak" class="streak" hidden></p>
           <p id="busy-warning" class="busy-warning" hidden></p>
+          <p id="plan-today" class="plan-today" hidden></p>
           <ul id="today-items" class="today-items"></ul>
           <p id="today-empty" class="today-empty">Nothing scheduled today. Enjoy! 🌿</p>
           <div class="reminders-setting">
@@ -389,6 +416,27 @@
             <button id="reminders-allow" type="button" class="text-button" hidden>Allow notifications</button>
             <span id="reminders-status" class="reminders-status"></span>
           </div>
+        </section>
+
+        <section class="upcoming-section" aria-labelledby="list-heading">
+          <h2 id="list-heading" class="list-heading">Upcoming</h2>
+          <ul id="assignment-list" class="assignment-list"></ul>
+          <div id="empty-state" class="card empty-state" hidden>
+            <p id="empty-emoji" class="empty-emoji" aria-hidden="true">🌿</p>
+            <p><strong id="empty-title">Nothing due yet.</strong></p>
+            <p id="empty-detail">Add your first assignment below and it'll show up here.</p>
+          </div>
+        </section>
+
+        <section id="done-section" class="done-section" aria-labelledby="done-heading" hidden>
+          <details id="done-details" class="done-details">
+            <summary class="card done-summary">
+              <h2 id="done-heading" class="done-title">✅ Done</h2>
+              <span id="done-count" class="done-count"></span>
+              <span class="done-hint">Show finished work, grades, and notes</span>
+            </summary>
+            <ul id="done-list" class="assignment-list"></ul>
+          </details>
         </section>
 
         <section class="card week-card" aria-labelledby="week-heading">
@@ -405,15 +453,24 @@
             <div id="week-progress-fill" class="week-progress-fill"></div>
           </div>
           <ul id="week-stats" class="week-stats"></ul>
+          <details id="plan-fold" class="plan-fold">
+            <summary class="plan-summary">🗓️ The week's plan</summary>
+            <label class="plan-limit">
+              <span>Work at most</span>
+              <select id="plan-limit"></select>
+            </label>
+            <p id="plan-warning" class="plan-warning" hidden></p>
+            <ul id="plan-days" class="plan-days"></ul>
+            <p id="plan-empty" class="plan-empty">
+              Give assignments a "Time needed" and the app will spread the work over the days before they're
+              due.
+            </p>
+          </details>
         </section>
 
-        <section class="card countdown-card" aria-labelledby="countdown-heading">
+        <section id="countdown-card" class="card countdown-card" aria-labelledby="countdown-heading" hidden>
           <h2 id="countdown-heading">⏳ Countdowns</h2>
           <ul id="countdown-list" class="countdown-list"></ul>
-          <p id="countdown-empty" class="countdown-empty">
-            No quizzes or exams coming up. On the Calendar tab, add one as a Quiz, Midterm, Final, or Exam and
-            it will count down here.
-          </p>
         </section>
 
         <form id="add-form" class="card add-form" novalidate>
@@ -430,51 +487,54 @@
             />
           </label>
           <p id="quick-preview" class="quick-preview" aria-live="polite"></p>
-          <div class="fields">
-            <label class="field field-title">
-              <span>Assignment</span>
-              <input id="title-input" type="text" placeholder="e.g. MP1" maxlength="100" />
-            </label>
-            <label class="field">
-              <span id="course-label">Class</span>
-              <span class="clearable">
-                <!-- Named by "Class" only; otherwise the × inside this label makes it "Class Clear the class". -->
-                <input
-                  id="course-input"
-                  aria-labelledby="course-label"
-                  type="text"
-                  placeholder="e.g. CS 124"
-                  maxlength="40"
-                />
-                <button id="course-clear" type="button" class="clear-button" aria-label="Clear the class">
-                  ×
-                </button>
-              </span>
-            </label>
-            <label class="field">
-              <span>Due date</span>
-              <input id="due-input" type="date" />
-            </label>
-            <label class="field">
-              <span>Time needed (optional)</span>
-              <input id="estimate-input" type="text" placeholder="e.g. 2h or 30m" maxlength="20" />
-            </label>
-            <label class="field">
-              <span>Repeats</span>
-              <select id="repeat-select">
-                <option value="none">Doesn't repeat</option>
-                <option value="weekly">Every week</option>
-              </select>
-            </label>
-            <label id="repeat-until-field" class="field" hidden>
-              <span>Until</span>
-              <input id="repeat-until-input" type="date" />
-            </label>
-          </div>
-          <div class="form-footer">
-            <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
-            <button type="submit" class="add-button">Add assignment</button>
-          </div>
+          <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+          <details id="add-details" class="add-details">
+            <summary class="add-details-summary">Add with details</summary>
+            <div class="fields">
+              <label class="field field-title">
+                <span>Assignment</span>
+                <input id="title-input" type="text" placeholder="e.g. MP1" maxlength="100" />
+              </label>
+              <label class="field">
+                <span id="course-label">Class</span>
+                <span class="clearable">
+                  <!-- Named by "Class" only; otherwise the × inside this label makes it "Class Clear the class". -->
+                  <input
+                    id="course-input"
+                    aria-labelledby="course-label"
+                    type="text"
+                    placeholder="e.g. CS 124"
+                    maxlength="40"
+                  />
+                  <button id="course-clear" type="button" class="clear-button" aria-label="Clear the class">
+                    ×
+                  </button>
+                </span>
+              </label>
+              <label class="field">
+                <span>Due date</span>
+                <input id="due-input" type="date" />
+              </label>
+              <label class="field">
+                <span>Time needed (optional)</span>
+                <input id="estimate-input" type="text" placeholder="e.g. 2h or 30m" maxlength="20" />
+              </label>
+              <label class="field">
+                <span>Repeats</span>
+                <select id="repeat-select">
+                  <option value="none">Doesn't repeat</option>
+                  <option value="weekly">Every week</option>
+                </select>
+              </label>
+              <label id="repeat-until-field" class="field" hidden>
+                <span>Until</span>
+                <input id="repeat-until-input" type="date" />
+              </label>
+            </div>
+            <div class="form-footer add-footer">
+              <button type="submit" class="add-button">Add assignment</button>
+            </div>
+          </details>
         </form>
         <button
           id="quick-add"
@@ -589,27 +649,6 @@
             <ul id="badges" class="badges"></ul>
           </section>
         </details>
-
-        <section class="upcoming-section" aria-labelledby="list-heading">
-          <h2 id="list-heading" class="list-heading">Upcoming</h2>
-          <ul id="assignment-list" class="assignment-list"></ul>
-          <div id="empty-state" class="card empty-state" hidden>
-            <p id="empty-emoji" class="empty-emoji" aria-hidden="true">🌿</p>
-            <p><strong id="empty-title">Nothing due yet.</strong></p>
-            <p id="empty-detail">Add your first assignment above and it'll show up here.</p>
-          </div>
-        </section>
-
-        <section id="done-section" class="done-section" aria-labelledby="done-heading" hidden>
-          <details id="done-details" class="done-details">
-            <summary class="card done-summary">
-              <h2 id="done-heading" class="done-title">✅ Done</h2>
-              <span id="done-count" class="done-count"></span>
-              <span class="done-hint">Show finished work, grades, and notes</span>
-            </summary>
-            <ul id="done-list" class="assignment-list"></ul>
-          </details>
-        </section>
       </div>
 
       <div id="calendar-view" role="tabpanel" aria-labelledby="calendar-tab" hidden>
@@ -863,24 +902,6 @@
           </details>
         </section>
       </div>
-
-      <section class="card backup-card" aria-labelledby="backup-heading">
-        <div class="backup-row">
-          <div class="backup-text">
-            <h2 id="backup-heading">💾 Backup</h2>
-            <p>
-              Your data is saved only in this browser. Export a backup file now and then, and import it to
-              restore your data or move it to another device.
-            </p>
-          </div>
-          <div class="backup-actions">
-            <button id="export-button" type="button" class="secondary-button">Export</button>
-            <button id="import-button" type="button" class="secondary-button">Import</button>
-            <input id="import-input" type="file" accept=".json,application/json" hidden />
-          </div>
-        </div>
-        <p id="backup-message" class="form-message" role="status" aria-live="polite"></p>
-      </section>
     </main>
     <div id="tour" class="tour" hidden>
       <div id="tour-spotlight" class="tour-spotlight" hidden></div>
