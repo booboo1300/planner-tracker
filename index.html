@@ -49,8 +49,8 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/planner-tracker/assets/index-ulryIOim.js"></script>
-    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-DZQOhgaE.css">
+    <script type="module" crossorigin src="/planner-tracker/assets/index-CoIUZLi3.js"></script>
+    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-wiD3dwqQ.css">
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -211,6 +211,13 @@
             <span><span aria-hidden="true">🎨</span> Custom</span>
           </label>
         </fieldset>
+
+        <h3 class="background-subheading">🏷️ Class colors</h3>
+        <p class="custom-colors-intro">Tap a color to change that class's tags everywhere.</p>
+        <ul id="class-colors-list" class="class-colors-list"></ul>
+        <p id="class-colors-empty" class="custom-colors-intro">
+          Add an assignment, and its class shows up here.
+        </p>
 
         <h3 class="background-subheading">🖼️ Background</h3>
         <p class="custom-colors-intro">
@@ -547,11 +554,15 @@
         <section class="card calendar" aria-labelledby="month-label">
           <div class="calendar-header">
             <h2 id="month-label" class="month-label"></h2>
+            <div class="view-switch" role="group" aria-label="Calendar view">
+              <button id="month-mode" type="button" aria-pressed="true">Month</button>
+              <button id="week-mode" type="button" aria-pressed="false">Week</button>
+            </div>
             <button id="today-button" class="today-button" type="button">Today</button>
             <button id="prev-month" class="month-nav" type="button" aria-label="Previous month">‹</button>
             <button id="next-month" class="month-nav" type="button" aria-label="Next month">›</button>
           </div>
-          <div class="weekday-row" aria-hidden="true">
+          <div id="weekday-row" class="weekday-row" aria-hidden="true">
             <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span
             ><span>Sat</span>
           </div>
@@ -640,7 +651,12 @@
             </div>
             <div class="form-footer">
               <p id="event-message" class="form-message" role="status" aria-live="polite"></p>
-              <button type="submit" class="add-button">Add event</button>
+              <div class="event-form-buttons">
+                <button id="event-cancel-edit" type="button" class="secondary-button" hidden>
+                  Cancel editing
+                </button>
+                <button id="event-submit" type="submit" class="add-button">Add event</button>
+              </div>
             </div>
           </form>
         </section>
