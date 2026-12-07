@@ -52,8 +52,8 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/planner-tracker/assets/index-DAPTCzH6.js"></script>
-    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-wZCwRcue.css">
+    <script type="module" crossorigin src="/planner-tracker/assets/index-oPdiVQll.js"></script>
+    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-CnbzuYup.css">
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -137,6 +137,22 @@
           </div>
           <dl id="shortcuts-list" class="shortcuts-list"></dl>
           <p class="shortcuts-note">They don't do anything while you're typing in a box.</p>
+        </div>
+      </dialog>
+      <dialog id="class-page" class="search-dialog class-page" aria-labelledby="class-page-heading">
+        <div class="card search-dialog-box">
+          <div class="background-panel-top">
+            <h2 id="class-page-heading" class="class-page-heading"></h2>
+            <button
+              id="class-page-close"
+              type="button"
+              class="remove-button"
+              aria-label="Close the class page"
+            >
+              ×
+            </button>
+          </div>
+          <div id="class-page-body" class="class-page-body"></div>
         </div>
       </dialog>
       <header class="page-header">
@@ -345,6 +361,25 @@
           <ul id="recap-items" class="recap-items"></ul>
         </section>
 
+        <section id="planning-card" class="card checkin-card" aria-labelledby="planning-heading" hidden>
+          <div class="recap-header">
+            <h2 id="planning-heading">🗓️ Plan next week</h2>
+            <button
+              id="planning-dismiss"
+              type="button"
+              class="recap-dismiss"
+              title="Hide until next Sunday"
+              aria-label="Hide plan next week until next Sunday"
+            >
+              ×
+            </button>
+          </div>
+          <p id="planning-intro" class="planning-intro"></p>
+          <ul id="planning-items" class="checkin-items"></ul>
+          <p id="planning-busy" class="busy-warning" hidden></p>
+          <p id="planning-plan" class="checkin-tomorrow"></p>
+        </section>
+
         <section id="checkin-card" class="card checkin-card" aria-labelledby="checkin-heading" hidden>
           <div class="recap-header">
             <h2 id="checkin-heading">🌙 Wrap up your day</h2>
@@ -368,6 +403,7 @@
           <p id="streak" class="streak" hidden></p>
           <p id="day-off-note" class="day-off-note" hidden></p>
           <p id="busy-warning" class="busy-warning" hidden></p>
+          <ul id="start-soon" class="start-soon" hidden></ul>
           <p id="plan-today" class="plan-today" hidden></p>
           <ul id="today-items" class="today-items"></ul>
           <p id="today-empty" class="today-empty">Nothing scheduled today. Enjoy! 🌿</p>
@@ -425,7 +461,17 @@
         </section>
 
         <section class="card week-card" aria-labelledby="week-heading">
-          <h2 id="week-heading">📅 This week <span id="week-dates" class="week-dates"></span></h2>
+          <div class="recap-header">
+            <h2 id="week-heading">📅 This week <span id="week-dates" class="week-dates"></span></h2>
+            <button
+              id="print-week-button"
+              type="button"
+              class="text-button"
+              title="Print this week, or save it as a PDF"
+            >
+              🖨️ Print
+            </button>
+          </div>
           <p id="week-progress-text" class="week-progress-text"></p>
           <div
             id="week-progress"
@@ -438,6 +484,41 @@
             <div id="week-progress-fill" class="week-progress-fill"></div>
           </div>
           <ul id="week-stats" class="week-stats"></ul>
+          <div class="weekly-goal">
+            <p id="goal-text" class="goal-text" hidden></p>
+            <div
+              id="goal-progress"
+              class="week-progress goal-progress"
+              role="progressbar"
+              aria-labelledby="goal-text"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              hidden
+            >
+              <div id="goal-progress-fill" class="week-progress-fill"></div>
+            </div>
+            <details id="goal-editor" class="goal-editor">
+              <summary id="goal-editor-summary">🎯 Set a weekly goal</summary>
+              <form id="goal-form" class="goal-form" novalidate>
+                <select id="goal-kind" aria-label="Kind of goal">
+                  <option value="finish">Finish</option>
+                  <option value="focus">Focus</option>
+                </select>
+                <input
+                  id="goal-amount"
+                  type="number"
+                  min="1"
+                  step="1"
+                  inputmode="decimal"
+                  aria-label="How many"
+                />
+                <span id="goal-unit">things a week</span>
+                <button type="submit" class="small-save">Save</button>
+                <button id="goal-remove" type="button" class="text-button danger" hidden>Remove goal</button>
+              </form>
+              <p id="goal-message" class="form-message" role="status"></p>
+            </details>
+          </div>
           <details id="plan-fold" class="plan-fold">
             <summary class="plan-summary">🗓️ The week's plan</summary>
             <label class="plan-limit">
@@ -948,7 +1029,7 @@
           <ul id="gpa-rows" class="gpa-rows"></ul>
           <div class="gpa-actions">
             <button id="gpa-add" type="button" class="secondary-button">+ Add class</button>
-            <button id="gpa-fill" type="button" class="text-button">Add my tracked classes</button>
+            <button id="gpa-fill" type="button" class="text-button">📊 Fill from my class averages</button>
           </div>
           <p id="gpa-result" class="gpa-result" role="status" aria-live="polite"></p>
           <details class="gpa-cumulative-box">
@@ -1010,6 +1091,7 @@
         </section>
       </div>
     </main>
+    <section id="print-week" class="print-week" aria-label="This week, for printing" hidden></section>
     <div id="tour" class="tour" hidden>
       <div id="tour-spotlight" class="tour-spotlight" hidden></div>
       <div
