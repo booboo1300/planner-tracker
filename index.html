@@ -52,8 +52,8 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/planner-tracker/assets/index-Dq_B-A95.js"></script>
-    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-Cx2zHkkr.css">
+    <script type="module" crossorigin src="/planner-tracker/assets/index-DAPTCzH6.js"></script>
+    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-wZCwRcue.css">
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -381,6 +381,28 @@
           </div>
         </section>
 
+        <details id="habits-fold" class="fold habits-fold">
+          <summary class="card fold-summary">
+            <h2 id="habits-heading" class="fold-title">✅ Daily habits</h2>
+            <span id="habits-fold-status" class="fold-status"></span>
+          </summary>
+          <section class="card stats-card" aria-labelledby="habits-heading">
+            <ul id="habit-list" class="habit-list"></ul>
+            <p id="habits-empty" class="stats-empty">
+              Things to do every day, like “Read 20 min” or “Drink water”. Tick them off each day; the ticks
+              clear every morning, and each habit keeps a 🔥 streak.
+            </p>
+            <form id="habit-form" class="habit-form" novalidate>
+              <label class="field">
+                <span>New habit</span>
+                <input id="habit-input" type="text" placeholder="e.g. Read 20 min" maxlength="40" />
+              </label>
+              <button type="submit" class="add-button">Add habit</button>
+            </form>
+            <p id="habit-message" class="form-message" role="status" aria-live="polite"></p>
+          </section>
+        </details>
+
         <section class="upcoming-section" aria-labelledby="list-heading">
           <h2 id="list-heading" class="list-heading">Upcoming</h2>
           <ul id="assignment-list" class="assignment-list"></ul>
@@ -682,6 +704,10 @@
                 <input id="event-end-input" type="time" />
               </label>
               <label class="field">
+                <span>Where (optional)</span>
+                <input id="event-location-input" type="text" placeholder="e.g. Siebel 1404" maxlength="60" />
+              </label>
+              <label class="field">
                 <span>Repeats</span>
                 <select id="event-repeat-select">
                   <option value="none">Doesn't repeat</option>
@@ -770,6 +796,15 @@
           </form>
         </section>
 
+        <section class="card exam-card" aria-labelledby="exam-heading">
+          <h2 id="exam-heading">📚 Exam schedule</h2>
+          <ul id="exam-list" class="exam-list"></ul>
+          <p id="exam-empty" class="study-empty">
+            No quizzes or exams coming up. Add one on a day above as 📝 Quiz, 📘 Midterm, 🎓 Final, or 📖
+            Exam.
+          </p>
+        </section>
+
         <section class="card days-off-card" aria-labelledby="days-off-heading">
           <h2 id="days-off-heading">🏖️ Days off</h2>
           <p class="goal-intro">
@@ -819,6 +854,18 @@
           </p>
           <p id="attendance-empty" class="study-empty">
             No classes yet. Add your classes on the Calendar tab as 🏫 Class to keep track of absences.
+          </p>
+        </section>
+
+        <section class="card attendance-card" aria-labelledby="late-days-heading">
+          <h2 id="late-days-heading">⏳ Late days</h2>
+          <ul id="late-days-list" class="attendance-list"></ul>
+          <p id="late-days-hint" class="field-hint">
+            Type how many late days each class allows. When you check off something overdue, tap “Count late
+            day” in the bar that pops up, or set “Late days used” with ✏️.
+          </p>
+          <p id="late-days-empty" class="study-empty">
+            No classes yet. Add an assignment on the List tab to keep track of its class's late days.
           </p>
         </section>
 
