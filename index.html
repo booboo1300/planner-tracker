@@ -52,8 +52,8 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/planner-tracker/assets/index-B70OvhZb.js"></script>
-    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-BUfIimOR.css">
+    <script type="module" crossorigin src="/planner-tracker/assets/index-CZybf0yj.js"></script>
+    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-njv5B3NJ.css">
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -235,6 +235,23 @@
           </label>
         </fieldset>
 
+        <h3 class="background-subheading">🔠 Text size</h3>
+        <fieldset id="text-size-picker" class="theme-picker">
+          <legend class="visually-hidden">Text size</legend>
+          <label class="theme-option">
+            <input type="radio" name="text-size" value="normal" />
+            <span>Normal</span>
+          </label>
+          <label class="theme-option">
+            <input type="radio" name="text-size" value="large" />
+            <span class="text-size-large">Large</span>
+          </label>
+          <label class="theme-option">
+            <input type="radio" name="text-size" value="larger" />
+            <span class="text-size-larger">Larger</span>
+          </label>
+        </fieldset>
+
         <h3 class="background-subheading">🏷️ Class colors</h3>
         <p class="custom-colors-intro">Tap a color to change that class's tags everywhere.</p>
         <ul id="class-colors-list" class="class-colors-list"></ul>
@@ -300,6 +317,18 @@
           </div>
         </div>
         <p id="backup-message" class="form-message" role="status" aria-live="polite"></p>
+
+        <h3 class="background-subheading">🔗 Share a class</h3>
+        <p class="custom-colors-intro">
+          Send a classmate a link to a class's upcoming assignments: names, due dates and time estimates only.
+          Your grades, notes and what you've finished stay private.
+        </p>
+        <div class="share-row">
+          <select id="share-class" aria-label="Class to share"></select>
+          <button id="share-copy" type="button" class="secondary-button">Copy link</button>
+        </div>
+        <input id="share-link" class="share-link" type="text" readonly aria-label="Share link" hidden />
+        <p id="share-message" class="form-message" role="status" aria-live="polite"></p>
 
         <h3 class="background-subheading">🎨 Theme files</h3>
         <p class="custom-colors-intro">
@@ -385,6 +414,14 @@
       </nav>
 
       <div id="list-view" role="tabpanel" aria-labelledby="list-tab">
+        <section id="share-offer" class="card share-offer" aria-labelledby="share-offer-text" hidden>
+          <p id="share-offer-text"></p>
+          <ul id="share-offer-items" class="share-offer-items"></ul>
+          <div class="share-offer-buttons">
+            <button id="share-accept" type="button" class="add-button">Add them</button>
+            <button id="share-decline" type="button" class="secondary-button">No thanks</button>
+          </div>
+        </section>
         <section id="recap-card" class="card recap-card" aria-labelledby="recap-heading" hidden>
           <div class="recap-header">
             <h2 id="recap-heading">📋 Your week <span id="recap-label" class="week-dates"></span></h2>
@@ -404,6 +441,7 @@
         <section class="card today-card" aria-labelledby="today-heading">
           <h2 id="today-heading">☀️ Today <span id="today-date" class="week-dates"></span></h2>
           <p id="streak" class="streak" hidden></p>
+          <p id="day-off-note" class="day-off-note" hidden></p>
           <p id="busy-warning" class="busy-warning" hidden></p>
           <p id="plan-today" class="plan-today" hidden></p>
           <ul id="today-items" class="today-items"></ul>
@@ -645,6 +683,16 @@
               <h3 class="stats-subheading">By class this week</h3>
               <ul id="stats-classes" class="stats-classes"></ul>
             </div>
+            <h3 class="stats-subheading">🎯 Your estimates</h3>
+            <p id="estimates-empty" class="stats-empty">
+              Finish 3 assignments in a class with a ⏳ Time needed and focus-timer time, and you'll see how
+              long that class really takes compared with your guesses.
+            </p>
+            <ul id="estimates-list" class="estimates-list"></ul>
+            <label id="estimates-adjust-field" class="reminders-toggle estimates-adjust">
+              <input id="estimates-adjust" type="checkbox" />
+              <span>Adjust my plan for this (Plan my week uses these times instead of my guesses)</span>
+            </label>
             <h3 class="stats-subheading">🏅 Badges <span id="badges-count"></span></h3>
             <ul id="badges" class="badges"></ul>
           </section>
@@ -761,6 +809,11 @@
                   countdown on the List tab.
                 </p>
               </fieldset>
+              <label id="study-field" class="field" hidden>
+                <span>Study hours (optional)</span>
+                <input id="event-study-input" type="text" inputmode="decimal" placeholder="e.g. 6h" />
+                <small class="field-hint">Plan my week spreads them over the days before.</small>
+              </label>
             </div>
             <div class="form-footer">
               <p id="event-message" class="form-message" role="status" aria-live="polite"></p>
@@ -772,6 +825,31 @@
               </div>
             </div>
           </form>
+        </section>
+
+        <section class="card days-off-card" aria-labelledby="days-off-heading">
+          <h2 id="days-off-heading">🏖️ Days off</h2>
+          <p class="goal-intro">
+            Breaks and holidays: classes are hidden and Plan my week leaves these days free. Assignments and
+            exams still show.
+          </p>
+          <form id="days-off-form" class="days-off-form" novalidate>
+            <label class="field">
+              <span>Name</span>
+              <input id="day-off-name" type="text" maxlength="40" placeholder="e.g. Winter break" />
+            </label>
+            <label class="field">
+              <span>First day</span>
+              <input id="day-off-start" type="date" />
+            </label>
+            <label class="field">
+              <span>Last day (optional)</span>
+              <input id="day-off-end" type="date" />
+            </label>
+            <button type="submit" class="add-button">Add days off</button>
+          </form>
+          <p id="days-off-message" class="form-message" role="status" aria-live="polite"></p>
+          <ul id="days-off-list" class="days-off-list"></ul>
         </section>
       </div>
 
@@ -900,6 +978,33 @@
             </div>
             <p id="gpa-cumulative" class="gpa-cumulative" aria-live="polite"></p>
           </details>
+        </section>
+
+        <section class="card semester-card" aria-labelledby="semester-heading">
+          <h2 id="semester-heading">📚 Past semesters</h2>
+          <p class="goal-intro">
+            When a semester ends, move its finished assignments, grades, weights and GPA here so the new one
+            starts clean. Unfinished assignments stay.
+          </p>
+          <form id="semester-form" class="semester-form" novalidate>
+            <label class="field">
+              <span>Semester that's ending</span>
+              <input id="semester-name" type="text" maxlength="40" placeholder="e.g. Fall 2026" />
+            </label>
+            <button id="semester-start" type="submit" class="secondary-button">
+              🎓 Start a new semester
+            </button>
+          </form>
+          <div id="semester-confirm" class="semester-confirm" hidden>
+            <p id="semester-question"></p>
+            <div class="semester-confirm-buttons">
+              <button id="semester-yes" type="button" class="add-button">Move them</button>
+              <button id="semester-no" type="button" class="secondary-button">Cancel</button>
+            </div>
+          </div>
+          <p id="semester-message" class="form-message" role="status" aria-live="polite"></p>
+          <ul id="semester-list" class="semester-list"></ul>
+          <p id="semester-empty" class="study-empty">No past semesters yet.</p>
         </section>
       </div>
     </main>
