@@ -52,8 +52,8 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/planner-tracker/assets/index-BkfnD3Dp.js"></script>
-    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-njv5B3NJ.css">
+    <script type="module" crossorigin src="/planner-tracker/assets/index-Dq_B-A95.js"></script>
+    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-Cx2zHkkr.css">
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -85,18 +85,6 @@
             title="Search assignments"
           >
             🔍
-          </button>
-          <!-- Music is archived (hidden, not deleted) while Jocelyn decides whether to keep it. -->
-          <button
-            id="music-button"
-            hidden
-            type="button"
-            class="tour-button"
-            aria-expanded="false"
-            aria-controls="music-panel"
-            title="Listen to your Spotify, Apple Music, or YouTube playlists"
-          >
-            🎵 Music
           </button>
           <button
             id="customize-button"
@@ -151,38 +139,6 @@
           <p class="shortcuts-note">They don't do anything while you're typing in a box.</p>
         </div>
       </dialog>
-      <aside id="music-dock" class="music-dock card" aria-label="Now playing" hidden>
-        <div class="music-dock-top">
-          <span id="music-dock-title" class="music-dock-title"></span>
-          <button id="music-dock-minimize" type="button" class="icon-plain" aria-label="Shrink the player">
-            ▾
-          </button>
-          <button id="music-dock-close" type="button" class="icon-plain" aria-label="Stop the music">
-            ×
-          </button>
-        </div>
-        <div id="music-dock-player" class="music-dock-player"></div>
-        <div id="audio-player" class="audio-player" hidden>
-          <input
-            id="audio-seek"
-            class="audio-seek"
-            type="range"
-            min="0"
-            max="1000"
-            value="0"
-            aria-label="Song position"
-          />
-          <div class="audio-times">
-            <span id="audio-current">0:00</span>
-            <span id="audio-duration">0:00</span>
-          </div>
-          <div class="audio-controls">
-            <button id="audio-prev" type="button" class="audio-button" aria-label="Previous song">⏮</button>
-            <button id="audio-play" type="button" class="audio-button audio-play" aria-label="Play">▶</button>
-            <button id="audio-next" type="button" class="audio-button" aria-label="Next song">⏭</button>
-          </div>
-        </div>
-      </aside>
       <header class="page-header">
         <svg class="sprig sprig-left" aria-hidden="true"><use href="#leaf-sprig" /></svg>
         <div>
@@ -347,55 +303,6 @@
         <button id="undo-button" type="button" class="undo-button">Undo</button>
       </div>
 
-      <section id="music-panel" class="card background-panel" aria-labelledby="music-heading" hidden>
-        <div class="background-panel-top">
-          <h2 id="music-heading">🎵 Music</h2>
-          <button id="music-close" type="button" class="remove-button" aria-label="Close music">×</button>
-        </div>
-        <p class="custom-colors-intro">
-          Paste a playlist, album, or song link from Spotify, Apple Music, or YouTube. It plays in the corner
-          while you use the rest of the site. Full songs play if you're signed in to that service in this
-          browser; otherwise Spotify and Apple Music play short previews.
-        </p>
-        <form id="music-form" class="music-form" novalidate>
-          <label class="field music-link-field">
-            <span>Link</span>
-            <input
-              id="music-link"
-              type="url"
-              placeholder="https://open.spotify.com/playlist/…"
-              autocomplete="off"
-            />
-          </label>
-          <label class="field">
-            <span>Name (optional)</span>
-            <input id="music-name" type="text" placeholder="e.g. Study beats" maxlength="60" />
-          </label>
-          <button type="submit" class="add-button">Add</button>
-        </form>
-        <p id="music-message" class="form-message" role="status" aria-live="polite"></p>
-        <h3 class="background-subheading">Your playlists</h3>
-        <ul id="music-list" class="music-list"></ul>
-        <p id="music-empty" class="custom-colors-intro">No playlists yet. Add one above.</p>
-
-        <h3 class="background-subheading">🎧 Your songs</h3>
-        <p class="custom-colors-intro">
-          Upload songs from your computer (MP3, M4A, AAC, WAV, OGG, or FLAC, up to 30 MB each) for a simple
-          player with ⏮ ⏯ ⏭ and a progress bar. They're saved in this browser, not uploaded anywhere.
-        </p>
-        <button id="song-upload" type="button" class="secondary-button">Upload songs</button>
-        <input
-          id="song-files"
-          type="file"
-          accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.oga,.flac"
-          multiple
-          hidden
-        />
-        <p id="song-message" class="form-message" role="status" aria-live="polite"></p>
-        <ul id="song-list" class="music-list"></ul>
-        <p id="song-empty" class="custom-colors-intro">No songs yet.</p>
-      </section>
-
       <p id="storage-error" class="storage-error" hidden>
         Your browser is blocking saved data, so nothing will be kept after you close this page. Try turning
         off private browsing.
@@ -436,6 +343,24 @@
             </button>
           </div>
           <ul id="recap-items" class="recap-items"></ul>
+        </section>
+
+        <section id="checkin-card" class="card checkin-card" aria-labelledby="checkin-heading" hidden>
+          <div class="recap-header">
+            <h2 id="checkin-heading">🌙 Wrap up your day</h2>
+            <button
+              id="checkin-dismiss"
+              type="button"
+              class="recap-dismiss"
+              title="Hide until tomorrow evening"
+              aria-label="Hide wrap up your day until tomorrow evening"
+            >
+              ×
+            </button>
+          </div>
+          <ul id="checkin-items" class="checkin-items"></ul>
+          <p id="checkin-done" class="checkin-done" hidden></p>
+          <p id="checkin-tomorrow" class="checkin-tomorrow"></p>
         </section>
 
         <section class="card today-card" aria-labelledby="today-heading">
@@ -552,6 +477,10 @@
               <label class="field">
                 <span>Due date</span>
                 <input id="due-input" type="date" />
+              </label>
+              <label class="field">
+                <span>Due time (optional)</span>
+                <input id="due-time-input" type="time" />
               </label>
               <label class="field">
                 <span>Time needed (optional)</span>
@@ -814,6 +743,20 @@
                 <input id="event-study-input" type="text" inputmode="decimal" placeholder="e.g. 6h" />
                 <small class="field-hint">Plan my week spreads them over the days before.</small>
               </label>
+              <label id="absences-field" class="field" hidden>
+                <span>Absences allowed (optional)</span>
+                <input
+                  id="event-absences-input"
+                  type="number"
+                  min="0"
+                  max="99"
+                  step="1"
+                  placeholder="e.g. 3"
+                />
+                <small class="field-hint"
+                  >From the syllabus. Mark days you miss with Missed in the day list.</small
+                >
+              </label>
             </div>
             <div class="form-footer">
               <p id="event-message" class="form-message" role="status" aria-live="polite"></p>
@@ -864,6 +807,18 @@
           <p id="averages-empty" class="card averages-empty">
             No grades yet. Check off an assignment on the List tab and add its grade to see your class
             averages here.
+          </p>
+        </section>
+
+        <section class="card attendance-card" aria-labelledby="attendance-heading">
+          <h2 id="attendance-heading">🙋 Attendance</h2>
+          <ul id="attendance-list" class="attendance-list"></ul>
+          <p id="attendance-hint" class="field-hint">
+            Press Missed on a class in the Calendar's day list. Set "Absences allowed" by editing the class
+            (✏️).
+          </p>
+          <p id="attendance-empty" class="study-empty">
+            No classes yet. Add your classes on the Calendar tab as 🏫 Class to keep track of absences.
           </p>
         </section>
 
