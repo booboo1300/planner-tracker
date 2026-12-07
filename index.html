@@ -52,8 +52,8 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/planner-tracker/assets/index-oPdiVQll.js"></script>
-    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-CnbzuYup.css">
+    <script type="module" crossorigin src="/planner-tracker/assets/index-D77pIfrI.js"></script>
+    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-D2Xm-O5Y.css">
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -155,6 +155,18 @@
           <div id="class-page-body" class="class-page-body"></div>
         </div>
       </dialog>
+      <dialog id="wrapup" class="search-dialog class-page" aria-labelledby="wrapup-heading">
+        <canvas id="wrapup-confetti" class="wrapup-confetti" aria-hidden="true"></canvas>
+        <div class="card search-dialog-box">
+          <div class="background-panel-top">
+            <h2 id="wrapup-heading" class="class-page-heading"></h2>
+            <button id="wrapup-close" type="button" class="remove-button" aria-label="Close the wrap-up">
+              ×
+            </button>
+          </div>
+          <div id="wrapup-body" class="class-page-body"></div>
+        </div>
+      </dialog>
       <header class="page-header">
         <svg class="sprig sprig-left" aria-hidden="true"><use href="#leaf-sprig" /></svg>
         <div>
@@ -223,6 +235,13 @@
             <span class="text-size-larger">Larger</span>
           </label>
         </fieldset>
+
+        <h3 class="background-subheading">🧩 Cards</h3>
+        <p class="custom-colors-intro">
+          Choose what shows on the List tab. ☀️ Today, 📅 This week, the focus timer and your assignments
+          always show.
+        </p>
+        <ul id="card-switches" class="card-switches"></ul>
 
         <h3 class="background-subheading">🏷️ Class colors</h3>
         <p class="custom-colors-intro">Tap a color to change that class's tags everywhere.</p>
@@ -359,6 +378,20 @@
             </button>
           </div>
           <ul id="recap-items" class="recap-items"></ul>
+          <form id="reflection-form" class="reflection-form" novalidate>
+            <h3 class="reflection-heading">📝 Looking back</h3>
+            <p id="reflection-last" class="reflection-last" hidden></p>
+            <label class="field">
+              <span>🌟 What went well?</span>
+              <textarea id="reflection-well" rows="2" maxlength="300"></textarea>
+            </label>
+            <label class="field">
+              <span>🔧 What will I change next week?</span>
+              <textarea id="reflection-change" rows="2" maxlength="300"></textarea>
+            </label>
+            <button type="submit" class="small-save">Save</button>
+            <p id="reflection-message" class="form-message" role="status"></p>
+          </form>
         </section>
 
         <section id="planning-card" class="card checkin-card" aria-labelledby="planning-heading" hidden>
@@ -400,6 +433,19 @@
 
         <section class="card today-card" aria-labelledby="today-heading">
           <h2 id="today-heading">☀️ Today <span id="today-date" class="week-dates"></span></h2>
+          <div id="term-dates-progress" class="semester-progress" hidden>
+            <p id="term-dates-text" class="semester-text"></p>
+            <div
+              id="term-dates-bar"
+              class="week-progress semester-bar"
+              role="progressbar"
+              aria-labelledby="term-dates-text"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+              <div id="term-dates-fill" class="week-progress-fill"></div>
+            </div>
+          </div>
           <p id="streak" class="streak" hidden></p>
           <p id="day-off-note" class="day-off-note" hidden></p>
           <p id="busy-warning" class="busy-warning" hidden></p>
@@ -415,6 +461,24 @@
             <button id="reminders-allow" type="button" class="text-button" hidden>Allow notifications</button>
             <span id="reminders-status" class="reminders-status"></span>
           </div>
+          <details id="term-dates-editor" class="goal-editor semester-editor">
+            <summary id="term-dates-editor-summary">📆 Add semester dates</summary>
+            <form id="term-dates-form" class="goal-form" novalidate>
+              <label class="semester-date">
+                <span>Classes start</span>
+                <input id="term-dates-start" type="date" />
+              </label>
+              <label class="semester-date">
+                <span>Classes end</span>
+                <input id="term-dates-end" type="date" />
+              </label>
+              <button type="submit" class="small-save">Save</button>
+              <button id="term-dates-clear" type="button" class="text-button danger" hidden>
+                Remove dates
+              </button>
+            </form>
+            <p id="term-dates-message" class="form-message" role="status"></p>
+          </details>
         </section>
 
         <details id="habits-fold" class="fold habits-fold">
@@ -1069,6 +1133,9 @@
             When a semester ends, move its finished assignments, grades, weights and GPA here so the new one
             starts clean. Unfinished assignments stay.
           </p>
+          <button id="wrapup-open" type="button" class="secondary-button wrapup-open">
+            🎉 See my semester wrap-up
+          </button>
           <form id="semester-form" class="semester-form" novalidate>
             <label class="field">
               <span>Semester that's ending</span>
