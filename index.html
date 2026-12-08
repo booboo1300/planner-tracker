@@ -52,8 +52,8 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/planner-tracker/assets/index-CjFv3ceI.js"></script>
-    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-Do8tv-ZK.css">
+    <script type="module" crossorigin src="/planner-tracker/assets/index-D57hw6EM.js"></script>
+    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-DwTbMuOz.css">
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -415,6 +415,30 @@
         <button id="undo-button" type="button" class="undo-button">Undo</button>
       </div>
 
+      <div
+        id="selection-bar"
+        class="undo-bar selection-bar"
+        role="region"
+        aria-label="Change the selected assignments"
+        hidden
+      >
+        <span id="selection-count" aria-live="polite"></span>
+        <span id="selection-actions" class="selection-actions">
+          <button id="select-all" type="button" class="secondary-button">Select all</button>
+          <button id="selection-done" type="button" class="secondary-button">✓ Mark done</button>
+          <input id="selection-date" type="date" aria-label="Move the selected assignments to" />
+          <button id="selection-move" type="button" class="secondary-button">📅 Move</button>
+          <button id="selection-delete" type="button" class="secondary-button">🗑️ Delete</button>
+        </span>
+        <span id="selection-confirm" class="selection-actions" hidden>
+          <button id="selection-keep" type="button" class="secondary-button">Keep</button>
+          <button id="selection-confirm-delete" type="button" class="undo-button delete-confirm-button">
+            Delete
+          </button>
+        </span>
+        <button id="selection-exit" type="button" class="remove-button" aria-label="Stop selecting">×</button>
+      </div>
+
       <p id="storage-error" class="storage-error" hidden>
         Your browser is blocking saved data, so nothing will be kept after you close this page. Try turning
         off private browsing.
@@ -515,6 +539,10 @@
               ×
             </button>
           </div>
+          <div id="checkin-mood" class="checkin-mood" role="group" aria-labelledby="checkin-mood-label">
+            <span id="checkin-mood-label">How did today feel?</span>
+            <span id="checkin-mood-buttons" class="checkin-mood-buttons"></span>
+          </div>
           <ul id="checkin-items" class="checkin-items"></ul>
           <p id="checkin-done" class="checkin-done" hidden></p>
           <p id="checkin-tomorrow" class="checkin-tomorrow"></p>
@@ -549,7 +577,8 @@
             <p id="timeline-all-day" class="timeline-all-day" hidden></p>
             <div id="timeline" class="timeline" role="img"></div>
             <p class="timeline-key">
-              Classes and events are filled in; 📝 suggested work goes in the free gaps.
+              Classes and events are filled in, ⏰ is time you set aside, and 📝 suggested work goes in the
+              free gaps.
             </p>
           </details>
           <div class="reminders-setting">
@@ -632,7 +661,12 @@
         </details>
 
         <section id="upcoming-section" class="upcoming-section" aria-labelledby="list-heading">
-          <h2 id="list-heading" class="list-heading">Upcoming</h2>
+          <div class="list-heading-row">
+            <h2 id="list-heading" class="list-heading">Upcoming</h2>
+            <button id="select-toggle" type="button" class="text-button select-toggle" aria-pressed="false">
+              ☑ Select
+            </button>
+          </div>
           <ul id="assignment-list" class="assignment-list"></ul>
           <div id="empty-state" class="card empty-state" hidden>
             <p id="empty-emoji" class="empty-emoji" aria-hidden="true">🌿</p>
@@ -861,6 +895,21 @@
                 <button id="timer-start" type="button" class="add-button">Start</button>
                 <button id="timer-reset" type="button" class="secondary-button">Reset</button>
               </div>
+              <div id="break-idea" class="break-idea" hidden>
+                <p>
+                  <span id="break-idea-lead" class="break-idea-lead"></span>
+                  <span id="break-idea-text"></span>
+                </p>
+                <button
+                  id="break-idea-next"
+                  type="button"
+                  class="text-button"
+                  aria-label="Show a different break idea"
+                  title="Another idea"
+                >
+                  🔄
+                </button>
+              </div>
               <label class="field timer-assignment-field">
                 <span>Working on</span>
                 <select id="timer-assignment"></select>
@@ -920,6 +969,7 @@
                 ><span class="heat-cell heat-4"></span> More (2h+)
               </div>
               <p id="heatmap-day" class="heatmap-summary" aria-live="polite"></p>
+              <p id="mood-insight" class="heatmap-summary" hidden></p>
             </div>
             <h3 class="stats-subheading">🎯 Your estimates</h3>
             <p id="estimates-empty" class="stats-empty">
