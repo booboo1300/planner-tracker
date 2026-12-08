@@ -52,23 +52,56 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/planner-tracker/assets/index-D77pIfrI.js"></script>
-    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-D2Xm-O5Y.css">
+    <script type="module" crossorigin src="/planner-tracker/assets/index-rc03_Yao.js"></script>
+    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-BtwD0RD1.css">
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <symbol id="leaf-sprig" viewBox="0 0 140 90">
         <path
-          style="fill: none; stroke: var(--leaf-stem); stroke-width: 2.5; stroke-linecap: round"
+          style="
+            fill: none;
+            stroke: var(--sprig-stem, var(--leaf-stem));
+            stroke-width: 2.5;
+            stroke-linecap: round;
+          "
           d="M6 82 C 40 76, 82 58, 132 14"
         />
-        <path style="fill: var(--leaf)" d="M30 76 C 22 60, 26 46, 36 40 C 44 52, 42 66, 30 76 Z" />
-        <path style="fill: var(--leaf-deep)" d="M34 77 C 48 86, 62 86, 70 78 C 60 68, 46 70, 34 77 Z" />
-        <path style="fill: var(--leaf-deep)" d="M62 64 C 54 46, 60 32, 72 26 C 80 40, 76 54, 62 64 Z" />
-        <path style="fill: var(--leaf)" d="M66 64 C 82 72, 96 70, 102 60 C 92 50, 78 54, 66 64 Z" />
-        <path style="fill: var(--leaf)" d="M94 44 C 90 28, 96 16, 108 12 C 114 26, 108 38, 94 44 Z" />
-        <path style="fill: var(--leaf-deep)" d="M98 43 C 112 46, 124 42, 128 32 C 118 26, 106 30, 98 43 Z" />
-        <path style="fill: var(--leaf)" d="M126 18 C 128 8, 134 2, 140 2 C 140 10, 134 16, 126 18 Z" />
+        <path
+          style="fill: var(--sprig-leaf, var(--leaf))"
+          d="M30 76 C 22 60, 26 46, 36 40 C 44 52, 42 66, 30 76 Z"
+        />
+        <path
+          style="fill: var(--sprig-leaf-deep, var(--leaf-deep))"
+          d="M34 77 C 48 86, 62 86, 70 78 C 60 68, 46 70, 34 77 Z"
+        />
+        <path
+          style="fill: var(--sprig-leaf-deep, var(--leaf-deep))"
+          d="M62 64 C 54 46, 60 32, 72 26 C 80 40, 76 54, 62 64 Z"
+        />
+        <path
+          style="fill: var(--sprig-leaf, var(--leaf))"
+          d="M66 64 C 82 72, 96 70, 102 60 C 92 50, 78 54, 66 64 Z"
+        />
+        <path
+          style="fill: var(--sprig-leaf, var(--leaf))"
+          d="M94 44 C 90 28, 96 16, 108 12 C 114 26, 108 38, 94 44 Z"
+        />
+        <path
+          style="fill: var(--sprig-leaf-deep, var(--leaf-deep))"
+          d="M98 43 C 112 46, 124 42, 128 32 C 118 26, 106 30, 98 43 Z"
+        />
+        <path
+          style="fill: var(--sprig-leaf, var(--leaf))"
+          d="M126 18 C 128 8, 134 2, 140 2 C 140 10, 134 16, 126 18 Z"
+        />
+        <g style="fill: var(--sprig-extra, transparent)">
+          <circle cx="20" cy="40" r="2.5" />
+          <circle cx="48" cy="22" r="2" />
+          <circle cx="84" cy="12" r="2.5" />
+          <circle cx="116" cy="70" r="2" />
+          <circle cx="136" cy="44" r="2.5" />
+        </g>
       </symbol>
     </svg>
     <div id="page-background" class="page-background" aria-hidden="true" hidden></div>
@@ -236,6 +269,12 @@
           </label>
         </fieldset>
 
+        <h3 class="background-subheading">🍂 Seasons</h3>
+        <label class="reminders-toggle">
+          <input id="seasonal-toggle" type="checkbox" />
+          <span>Change the corner leaves with the seasons <span id="seasonal-now"></span></span>
+        </label>
+
         <h3 class="background-subheading">🧩 Cards</h3>
         <p class="custom-colors-intro">
           Choose what shows on the List tab. ☀️ Today, 📅 This week, the focus timer and your assignments
@@ -244,7 +283,9 @@
         <ul id="card-switches" class="card-switches"></ul>
 
         <h3 class="background-subheading">🏷️ Class colors</h3>
-        <p class="custom-colors-intro">Tap a color to change that class's tags everywhere.</p>
+        <p class="custom-colors-intro">
+          Tap a color, or type an emoji in the box, to change that class's tags everywhere.
+        </p>
         <ul id="class-colors-list" class="class-colors-list"></ul>
         <p id="class-colors-empty" class="custom-colors-intro">
           Add an assignment, and its class shows up here.
@@ -446,6 +487,7 @@
               <div id="term-dates-fill" class="week-progress-fill"></div>
             </div>
           </div>
+          <button id="just-start" type="button" class="add-button just-start" hidden></button>
           <p id="streak" class="streak" hidden></p>
           <p id="day-off-note" class="day-off-note" hidden></p>
           <p id="busy-warning" class="busy-warning" hidden></p>
@@ -458,6 +500,13 @@
               <input id="reminders-toggle" type="checkbox" />
               <span>🔔 Remind me about due dates and events</span>
             </label>
+            <span class="morning-setting">
+              <label class="reminders-toggle">
+                <input id="morning-toggle" type="checkbox" />
+                <span>☀️ Morning summary at</span>
+              </label>
+              <input id="morning-time" class="morning-time" type="time" aria-label="Morning summary time" />
+            </span>
             <button id="reminders-allow" type="button" class="text-button" hidden>Allow notifications</button>
             <span id="reminders-status" class="reminders-status"></span>
           </div>
