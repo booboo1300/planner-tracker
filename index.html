@@ -52,8 +52,8 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/planner-tracker/assets/index-DYpwZ-NU.js"></script>
-    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-DbkkMBdS.css">
+    <script type="module" crossorigin src="/planner-tracker/assets/index-HrCqa5mv.js"></script>
+    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-C6Wf-CE4.css">
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -598,6 +598,15 @@
               </label>
               <input id="morning-time" class="morning-time" type="time" aria-label="Morning summary time" />
             </span>
+            <span class="morning-setting">
+              <label class="reminders-toggle">
+                <input id="quiet-toggle" type="checkbox" />
+                <span>🌙 Quiet from</span>
+              </label>
+              <input id="quiet-start" class="morning-time" type="time" aria-label="Quiet hours start" />
+              <span>to</span>
+              <input id="quiet-end" class="morning-time" type="time" aria-label="Quiet hours end" />
+            </span>
             <button id="reminders-allow" type="button" class="text-button" hidden>Allow notifications</button>
             <span id="reminders-status" class="reminders-status"></span>
           </div>
@@ -668,9 +677,17 @@
         <section id="upcoming-section" class="upcoming-section" aria-labelledby="list-heading">
           <div class="list-heading-row">
             <h2 id="list-heading" class="list-heading">Upcoming</h2>
-            <button id="select-toggle" type="button" class="text-button select-toggle" aria-pressed="false">
-              ☑ Select
-            </button>
+            <div class="list-tools">
+              <div class="view-switch list-order" role="group" aria-label="Show upcoming work">
+                <button id="order-date" type="button" aria-pressed="true">By date</button>
+                <button id="order-class" type="button" aria-pressed="false">
+                  By class
+                </button>
+              </div>
+              <button id="select-toggle" type="button" class="text-button select-toggle" aria-pressed="false">
+                ☑ Select
+              </button>
+            </div>
           </div>
           <ul id="assignment-list" class="assignment-list"></ul>
           <div id="empty-state" class="card empty-state" hidden>
@@ -941,6 +958,10 @@
                   <label class="reminders-toggle timer-long-field">
                     <input id="timer-long-break" type="checkbox" />
                     <span>15-minute long break after every 4th round</span>
+                  </label>
+                  <label class="reminders-toggle timer-long-field">
+                    <input id="timer-auto-start" type="checkbox" />
+                    <span>Start the next round automatically</span>
                   </label>
                 </div>
               </details>
