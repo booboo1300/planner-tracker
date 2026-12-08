@@ -52,8 +52,8 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/planner-tracker/assets/index-HrCqa5mv.js"></script>
-    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-C6Wf-CE4.css">
+    <script type="module" crossorigin src="/planner-tracker/assets/index-BzKdbXXC.js"></script>
+    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-Cq3BqtYj.css">
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -163,6 +163,28 @@
             aria-label="Show one class or label"
           ></div>
           <p id="filter-summary" class="filter-summary" aria-live="polite"></p>
+        </div>
+      </dialog>
+      <dialog id="quick-menu" class="search-dialog quick-menu" aria-labelledby="quick-menu-heading">
+        <div class="card search-dialog-box">
+          <h2 id="quick-menu-heading" class="visually-hidden">⌨️ Quick menu</h2>
+          <input
+            id="quick-menu-input"
+            class="search-input"
+            type="text"
+            role="combobox"
+            aria-expanded="true"
+            aria-controls="quick-menu-results"
+            aria-autocomplete="list"
+            aria-label="Jump to a tab or class, or start focus on something"
+            placeholder="Jump to… (try a class or an assignment)"
+            autocomplete="off"
+          />
+          <ul id="quick-menu-results" class="quick-menu-results" role="listbox" aria-label="Matches"></ul>
+          <p id="quick-menu-empty" class="filter-summary" hidden>
+            No matches. Try a class, a tab, or an assignment.
+          </p>
+          <p class="shortcuts-note">↑ ↓ to move · Enter to go · Esc to close</p>
         </div>
       </dialog>
       <dialog id="shortcuts-panel" class="search-dialog" aria-labelledby="shortcuts-heading">
@@ -548,6 +570,20 @@
           <p id="checkin-tomorrow" class="checkin-tomorrow"></p>
         </section>
 
+        <section id="finals-card" class="card finals-card" aria-labelledby="finals-heading" hidden>
+          <h2 id="finals-heading">🎓 Finals <span id="finals-summary" class="week-dates"></span></h2>
+          <ul id="finals-list" class="countdown-list finals-list"></ul>
+          <h3 class="finals-plan-heading">Study plan</h3>
+          <p id="finals-plan-empty" class="finals-plan-empty" hidden>
+            Add study hours to a final (✏️ on the Calendar) and it gets a plan here.
+          </p>
+          <ul id="finals-plan" class="finals-plan"></ul>
+          <label class="reminders-toggle finals-mode">
+            <input id="finals-mode" type="checkbox" />
+            <span>Finals mode: fold away the other cards until finals are over</span>
+          </label>
+        </section>
+
         <section id="today-card" class="card today-card" aria-labelledby="today-heading">
           <h2 id="today-heading">☀️ Today <span id="today-date" class="week-dates"></span></h2>
           <div id="term-dates-progress" class="semester-progress" hidden>
@@ -597,6 +633,13 @@
                 <span>☀️ Morning summary at</span>
               </label>
               <input id="morning-time" class="morning-time" type="time" aria-label="Morning summary time" />
+            </span>
+            <span class="morning-setting">
+              <label class="reminders-toggle">
+                <input id="evening-toggle" type="checkbox" />
+                <span>🌆 Evening preview at</span>
+              </label>
+              <input id="evening-time" class="morning-time" type="time" aria-label="Evening preview time" />
             </span>
             <span class="morning-setting">
               <label class="reminders-toggle">
@@ -680,9 +723,7 @@
             <div class="list-tools">
               <div class="view-switch list-order" role="group" aria-label="Show upcoming work">
                 <button id="order-date" type="button" aria-pressed="true">By date</button>
-                <button id="order-class" type="button" aria-pressed="false">
-                  By class
-                </button>
+                <button id="order-class" type="button" aria-pressed="false">By class</button>
               </div>
               <button id="select-toggle" type="button" class="text-button select-toggle" aria-pressed="false">
                 ☑ Select
@@ -1014,6 +1055,10 @@
               <p id="heatmap-day" class="heatmap-summary" aria-live="polite"></p>
               <p id="mood-insight" class="heatmap-summary" hidden></p>
             </div>
+            <div id="mood-workload-block" hidden>
+              <h3 class="stats-subheading">😊 Mood and workload</h3>
+              <p id="mood-workload" class="heatmap-summary"></p>
+            </div>
             <h3 class="stats-subheading">🎯 Your estimates</h3>
             <p id="estimates-empty" class="stats-empty">
               Finish 3 assignments in a class with a ⏳ Time needed and focus-timer time, and you'll see how
@@ -1028,6 +1073,17 @@
             <ul id="badges" class="badges"></ul>
           </section>
         </details>
+
+        <section id="trash-section" class="done-section trash-section" aria-labelledby="trash-heading" hidden>
+          <details id="trash-details" class="done-details">
+            <summary class="card done-summary">
+              <h2 id="trash-heading" class="done-title">🗑️ Recently deleted</h2>
+              <span id="trash-count" class="done-count"></span>
+              <span class="done-hint">Kept for 30 days in case you need them back</span>
+            </summary>
+            <ul id="trash-list" class="card trash-list"></ul>
+          </details>
+        </section>
       </div>
 
       <div id="calendar-view" role="tabpanel" aria-labelledby="calendar-tab" hidden>
