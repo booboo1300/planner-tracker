@@ -52,8 +52,8 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/planner-tracker/assets/index-D57hw6EM.js"></script>
-    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-DwTbMuOz.css">
+    <script type="module" crossorigin src="/planner-tracker/assets/index-DYpwZ-NU.js"></script>
+    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-DbkkMBdS.css">
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -571,6 +571,11 @@
           <ul id="office-questions" class="office-today" hidden></ul>
           <p id="plan-today" class="plan-today" hidden></p>
           <ul id="today-items" class="today-items"></ul>
+          <div id="carry-over" class="carry-over" hidden>
+            <span id="carry-over-text"></span>
+            <button id="carry-today" type="button" class="secondary-button">📅 Move to today</button>
+            <button id="carry-tomorrow" type="button" class="secondary-button">Move to tomorrow</button>
+          </div>
           <p id="today-empty" class="today-empty">Nothing scheduled today. Enjoy! 🌿</p>
           <details id="timeline-fold" class="timeline-fold">
             <summary>🕘 Timeline: today hour by hour</summary>
@@ -882,11 +887,11 @@
                   <legend class="visually-hidden">Timer mode</legend>
                   <label class="timer-mode">
                     <input type="radio" name="timer-mode" value="focus" checked />
-                    <span>Focus · 25 min</span>
+                    <span id="timer-focus-label">Focus · 25 min</span>
                   </label>
                   <label class="timer-mode">
                     <input type="radio" name="timer-mode" value="break" />
-                    <span>Break · 5 min</span>
+                    <span id="timer-break-label">Break · 5 min</span>
                   </label>
                 </fieldset>
               </div>
@@ -922,6 +927,23 @@
                 </button>
                 <span id="notify-status"></span>
               </p>
+              <details id="timer-settings" class="timer-settings">
+                <summary>⚙️ Timer lengths</summary>
+                <div class="timer-settings-body">
+                  <label class="field">
+                    <span>Focus</span>
+                    <select id="timer-focus-minutes"></select>
+                  </label>
+                  <label class="field">
+                    <span>Break</span>
+                    <select id="timer-break-minutes"></select>
+                  </label>
+                  <label class="reminders-toggle timer-long-field">
+                    <input id="timer-long-break" type="checkbox" />
+                    <span>15-minute long break after every 4th round</span>
+                  </label>
+                </div>
+              </details>
             </section>
           </details>
         </div>
