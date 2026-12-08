@@ -52,8 +52,8 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/planner-tracker/assets/index-rc03_Yao.js"></script>
-    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-BtwD0RD1.css">
+    <script type="module" crossorigin src="/planner-tracker/assets/index-CgtNwEiC.js"></script>
+    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-CmGioTkY.css">
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -156,7 +156,12 @@
             autocomplete="off"
           />
           <ul id="search-results" class="search-results" aria-label="Matching assignments"></ul>
-          <div id="class-filters" class="class-filters" role="group" aria-label="Show one class"></div>
+          <div
+            id="class-filters"
+            class="class-filters"
+            role="group"
+            aria-label="Show one class or label"
+          ></div>
           <p id="filter-summary" class="filter-summary" aria-live="polite"></p>
         </div>
       </dialog>
@@ -186,6 +191,20 @@
             </button>
           </div>
           <div id="class-page-body" class="class-page-body"></div>
+        </div>
+      </dialog>
+      <dialog id="setup" class="search-dialog class-page" aria-labelledby="setup-heading">
+        <div class="card search-dialog-box">
+          <div class="background-panel-top">
+            <h2 id="setup-heading" class="class-page-heading">🧭 Set up your semester</h2>
+            <button id="setup-close" type="button" class="remove-button" aria-label="Close semester setup">
+              ×
+            </button>
+          </div>
+          <p id="setup-step" class="setup-step"></p>
+          <div id="setup-body" class="setup-body"></div>
+          <p id="setup-message" class="form-message" role="status" aria-live="polite"></p>
+          <div id="setup-buttons" class="setup-buttons"></div>
         </div>
       </dialog>
       <dialog id="wrapup" class="search-dialog class-page" aria-labelledby="wrapup-heading">
@@ -405,6 +424,18 @@
             <button id="share-decline" type="button" class="secondary-button">No thanks</button>
           </div>
         </section>
+        <section id="break-banner" class="card break-banner" aria-live="polite" hidden>
+          <p id="break-banner-text" class="break-banner-text"></p>
+          <p id="break-banner-detail" class="break-banner-detail"></p>
+          <button id="break-toggle" type="button" class="secondary-button"></button>
+        </section>
+        <details id="school-fold" class="fold school-fold" hidden>
+          <summary class="card fold-summary">
+            <h2 id="school-fold-title" class="fold-title">📚 School stuff</h2>
+            <span class="fold-status">Classes, plans, and what's due</span>
+          </summary>
+          <div id="school-fold-body" class="school-fold-body"></div>
+        </details>
         <section id="recap-card" class="card recap-card" aria-labelledby="recap-heading" hidden>
           <div class="recap-header">
             <h2 id="recap-heading">📋 Your week <span id="recap-label" class="week-dates"></span></h2>
@@ -472,7 +503,7 @@
           <p id="checkin-tomorrow" class="checkin-tomorrow"></p>
         </section>
 
-        <section class="card today-card" aria-labelledby="today-heading">
+        <section id="today-card" class="card today-card" aria-labelledby="today-heading">
           <h2 id="today-heading">☀️ Today <span id="today-date" class="week-dates"></span></h2>
           <div id="term-dates-progress" class="semester-progress" hidden>
             <p id="term-dates-text" class="semester-text"></p>
@@ -495,6 +526,14 @@
           <p id="plan-today" class="plan-today" hidden></p>
           <ul id="today-items" class="today-items"></ul>
           <p id="today-empty" class="today-empty">Nothing scheduled today. Enjoy! 🌿</p>
+          <details id="timeline-fold" class="timeline-fold">
+            <summary>🕘 Timeline: today hour by hour</summary>
+            <p id="timeline-all-day" class="timeline-all-day" hidden></p>
+            <div id="timeline" class="timeline" role="img"></div>
+            <p class="timeline-key">
+              Classes and events are filled in; 📝 suggested work goes in the free gaps.
+            </p>
+          </details>
           <div class="reminders-setting">
             <label class="reminders-toggle">
               <input id="reminders-toggle" type="checkbox" />
@@ -552,13 +591,38 @@
           </section>
         </details>
 
-        <section class="upcoming-section" aria-labelledby="list-heading">
+        <details id="scratchpad-fold" class="fold scratchpad-fold">
+          <summary class="card fold-summary">
+            <h2 id="scratchpad-heading" class="fold-title">🗒️ Scratchpad</h2>
+            <span id="scratchpad-fold-status" class="fold-status"></span>
+          </summary>
+          <section class="card stats-card" aria-labelledby="scratchpad-heading">
+            <textarea
+              id="scratchpad-input"
+              class="scratchpad-input"
+              rows="5"
+              aria-labelledby="scratchpad-heading"
+              placeholder="Anything that isn't an assignment yet: ask the TA about MP 10, Essay RHET 105 Friday…"
+            ></textarea>
+            <div class="scratchpad-actions">
+              <button id="scratchpad-make" type="button" class="secondary-button" disabled>
+                ➕ Make this line an assignment
+              </button>
+              <span id="scratchpad-status" class="scratchpad-status" role="status" aria-live="polite"></span>
+            </div>
+          </section>
+        </details>
+
+        <section id="upcoming-section" class="upcoming-section" aria-labelledby="list-heading">
           <h2 id="list-heading" class="list-heading">Upcoming</h2>
           <ul id="assignment-list" class="assignment-list"></ul>
           <div id="empty-state" class="card empty-state" hidden>
             <p id="empty-emoji" class="empty-emoji" aria-hidden="true">🌿</p>
             <p><strong id="empty-title">Nothing due yet.</strong></p>
             <p id="empty-detail">Add your first assignment below and it'll show up here.</p>
+            <button id="empty-setup" type="button" class="secondary-button" hidden>
+              🧭 Set up your semester
+            </button>
           </div>
         </section>
 
@@ -573,7 +637,7 @@
           </details>
         </section>
 
-        <section class="card week-card" aria-labelledby="week-heading">
+        <section id="week-card" class="card week-card" aria-labelledby="week-heading">
           <div class="recap-header">
             <h2 id="week-heading">📅 This week <span id="week-dates" class="week-dates"></span></h2>
             <button
@@ -845,6 +909,12 @@
       </div>
 
       <div id="calendar-view" role="tabpanel" aria-labelledby="calendar-tab" hidden>
+        <section class="card crunch-card" aria-labelledby="crunch-heading">
+          <h2 id="crunch-heading">🔥 Crunch weeks ahead</h2>
+          <p class="custom-colors-intro">Darker weeks have more due and more tests. Tap one to open it.</p>
+          <ol id="crunch-strip" class="crunch-strip"></ol>
+          <p id="crunch-note" class="crunch-note"></p>
+        </section>
         <section class="card calendar" aria-labelledby="month-label">
           <div class="calendar-header">
             <h2 id="month-label" class="month-label"></h2>
@@ -1182,6 +1252,9 @@
             When a semester ends, move its finished assignments, grades, weights and GPA here so the new one
             starts clean. Unfinished assignments stay.
           </p>
+          <button id="setup-open" type="button" class="secondary-button wrapup-open">
+            🧭 Set up your semester
+          </button>
           <button id="wrapup-open" type="button" class="secondary-button wrapup-open">
             🎉 See my semester wrap-up
           </button>
