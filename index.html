@@ -52,8 +52,8 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/planner-tracker/assets/index-CgtNwEiC.js"></script>
-    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-CmGioTkY.css">
+    <script type="module" crossorigin src="/planner-tracker/assets/index-CjFv3ceI.js"></script>
+    <link rel="stylesheet" crossorigin href="/planner-tracker/assets/index-Do8tv-ZK.css">
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -191,6 +191,23 @@
             </button>
           </div>
           <div id="class-page-body" class="class-page-body"></div>
+        </div>
+      </dialog>
+      <dialog id="glance" class="search-dialog class-page" aria-labelledby="glance-heading">
+        <div class="card search-dialog-box">
+          <div class="background-panel-top">
+            <h2 id="glance-heading" class="class-page-heading">🗓️ Semester at a glance</h2>
+            <button id="glance-print" type="button" class="secondary-button">🖨️ Print</button>
+            <button
+              id="glance-close"
+              type="button"
+              class="remove-button"
+              aria-label="Close semester at a glance"
+            >
+              ×
+            </button>
+          </div>
+          <div id="glance-body" class="class-page-body glance-body"></div>
         </div>
       </dialog>
       <dialog id="setup" class="search-dialog class-page" aria-labelledby="setup-heading">
@@ -523,6 +540,7 @@
           <p id="day-off-note" class="day-off-note" hidden></p>
           <p id="busy-warning" class="busy-warning" hidden></p>
           <ul id="start-soon" class="start-soon" hidden></ul>
+          <ul id="office-questions" class="office-today" hidden></ul>
           <p id="plan-today" class="plan-today" hidden></p>
           <ul id="today-items" class="today-items"></ul>
           <p id="today-empty" class="today-empty">Nothing scheduled today. Enjoy! 🌿</p>
@@ -892,6 +910,17 @@
               <h3 class="stats-subheading">By class this week</h3>
               <ul id="stats-classes" class="stats-classes"></ul>
             </div>
+            <div id="heatmap-block" hidden>
+              <h3 class="stats-subheading">🟩 <span id="heatmap-title">This semester</span></h3>
+              <p id="heatmap-summary" class="heatmap-summary"></p>
+              <div id="heatmap" class="heatmap" role="group" aria-label="Focus time each day"></div>
+              <div class="heatmap-legend" aria-hidden="true">
+                Less <span class="heat-cell heat-0"></span><span class="heat-cell heat-1"></span
+                ><span class="heat-cell heat-2"></span><span class="heat-cell heat-3"></span
+                ><span class="heat-cell heat-4"></span> More (2h+)
+              </div>
+              <p id="heatmap-day" class="heatmap-summary" aria-live="polite"></p>
+            </div>
             <h3 class="stats-subheading">🎯 Your estimates</h3>
             <p id="estimates-empty" class="stats-empty">
               Finish 3 assignments in a class with a ⏳ Time needed and focus-timer time, and you'll see how
@@ -914,6 +943,7 @@
           <p class="custom-colors-intro">Darker weeks have more due and more tests. Tap one to open it.</p>
           <ol id="crunch-strip" class="crunch-strip"></ol>
           <p id="crunch-note" class="crunch-note"></p>
+          <button id="glance-open" type="button" class="secondary-button">🗓️ Semester at a glance</button>
         </section>
         <section class="card calendar" aria-labelledby="month-label">
           <div class="calendar-header">
@@ -1281,6 +1311,7 @@
       </div>
     </main>
     <section id="print-week" class="print-week" aria-label="This week, for printing" hidden></section>
+    <section id="print-glance" class="print-week" aria-label="The semester, for printing" hidden></section>
     <div id="tour" class="tour" hidden>
       <div id="tour-spotlight" class="tour-spotlight" hidden></div>
       <div
